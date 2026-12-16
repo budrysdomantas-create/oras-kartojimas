@@ -16,8 +16,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - name: Paleidziam ribu testa
+        run: ./ribu-testas.sh
         working-directory: failai
   diegimas:
     runs-on: ubuntu-latest
     needs: [testai, ribu-testai]
+    steps:
+      - name: Diegimas
         run: echo "Diegimas atliktas"
